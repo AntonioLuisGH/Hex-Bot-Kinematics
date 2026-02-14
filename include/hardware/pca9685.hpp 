@@ -1,0 +1,58 @@
+#pragma once
+
+#include <cstdint>
+#include <stdexcept>
+
+namespace hexbot {
+namespace hardware {
+
+class PCA9685 {
+public:
+    /**
+     * @brief Constructor for the PCA9685 controller.
+     * @param deviceAddress The I2C address of the board (default is usually 0x40)
+     */
+    explicit PCA9685(int deviceAddress = 0x40);
+
+    /**
+     * @brief Destructor ensures the device is safely closed when the object is destroyed.
+     */
+    ~PCA9685();
+
+    /**
+     * @brief Initializes the I2C communication and wakes up the device.
+     * @throws std::runtime_error if the I2C device cannot be opened.
+     */
+    void init();
+
+    /**
+     * @brief Sets the PWM frequency for all channels.
+     * @param frequency The desired frequency in Hz (e.g., 50Hz for standard servos).
+     */
+    void setPWMFrequency(float frequency);
+
+    /**
+     * @brief Sets the start and end ticks for the PWM pulse on a specific channel.
+     * @param channel The channel to modify (0-15).
+     * @param on The tick (0-4095) when the signal goes HIGH.
+     * @param off The tick (0-4095) when the signal goes LOW.
+     */
+    void setPWM(uint8_t channel, uint16_t on, uint16_t off);
+
+private:
+    int deviceAddress_;
+    int fileDescriptor_; // Replaces your global 'fd'
+    bool isInitialized_;
+
+    // Private constants for registers (Replaces your #defines)
+    static constexpr uint8_t MODE1_REG      = 0x00;
+    static constexpr uint8_t MODE2_REG      = 0x01;
+    static constexpr uint8_t PRESCALE_REG   = 0xFE;
+    static constexpr uint8_t LED0_ON_L_REG  = 0x06;
+
+    // Clock speed of the PCA9685 oscillator
+    static constexpr float OSCILLATOR_CLOCK = 25000000.0f; 
+};
+
+} // namespace hardware
+} // namespace hexbot
