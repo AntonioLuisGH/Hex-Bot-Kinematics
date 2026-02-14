@@ -8,7 +8,7 @@ Designed as a multi-disciplinary engineering challenge, Hex-Bot features a custo
 
 *Click the image below to watch the Hexapod kinematic simulation in action:*
 
-<video width="100%" controls>
+<video width="80%" controls>
   <source src="assets/Hexapod_Robot_Simulation.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
@@ -25,7 +25,7 @@ While the Python layer handles the GUI, camera, and game logic, this C++ codebas
 * **Gait Generation:** Using time-delta state machines to generate smooth, non-blocking parabolic and rectilinear trajectories for walking (Tripod gait), turning, and dynamic height adjustments.
 * **Simulation Integration:** Connecting directly with CoppeliaSim via the ZeroMQ remote API to validate mathematical models before physical deployment.
 
-## 🛠️ Hardware Requirements for this Module
+## Hardware Requirements for this Module
 * 1x Raspberry Pi 4 (or equivalent Linux SBC with I2C enabled)
 * 2x PCA9685 16-Channel PWM Controllers (Configured to addresses `0x40` and `0x41`)
 * 18x Servomotors (e.g., MG996R)
