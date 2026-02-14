@@ -8,10 +8,11 @@ Designed as a multi-disciplinary engineering challenge, Hex-Bot features a custo
 
 *Click the image below to watch the Hexapod kinematic simulation in action:*
 
-<video width="80%" controls>
-  <source src="assets/Hexapod_Robot_Simulation.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+
+
+https://github.com/user-attachments/assets/a6f79559-480a-408a-83dd-9948719922e1
+
+
 
 *(If the video does not load, you can view the raw file [here](assets/Hexapod_Robot_Simulation.mp4)).*
 
